@@ -1,0 +1,9 @@
+把背景音乐放进这个文件夹（public/music/），文件名为：
+
+  background.mp3
+
+说明：
+1. 文件名必须是 background.mp3，否则右下角音乐按钮点了不会响（但页面不会报错）。
+2. 想换文件名，去改 src/data/content.js 里的 music.src。
+3. 网页里引用路径写成 /music/background.mp3（不要写成 /public/music/background.mp3）。
+4. 浏览器禁止自动播放，所以需要访问者点一下右下角按钮才会开始播放。

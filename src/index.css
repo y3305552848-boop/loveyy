@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   全局基础
+   ============================================================ */
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #fbf6f0;
+  color: #332c29;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1;
+  letter-spacing: 0.01em;
+}
+
+/* 暖色 + 极淡颗粒感背景，营造纸张氛围而非纯色块 */
+.app-bg {
+  position: relative;
+  background:
+    radial-gradient(1200px 700px at 8% -8%, rgba(244, 226, 220, 0.55), transparent 60%),
+    radial-gradient(1100px 800px at 100% 0%, rgba(226, 234, 239, 0.5), transparent 55%),
+    radial-gradient(900px 900px at 50% 120%, rgba(233, 201, 194, 0.35), transparent 60%),
+    #fbf6f0;
+}
+
+/* 细微噪点纹理（纸张质感），不影响阅读 */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* ============================================================
+   字体工具类
+   ============================================================ */
+.font-serif-cn {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+/* 标题（h1/h2/h3 与重要标题）使用衬线 */
+h1,
+h2,
+h3,
+.section-title {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 日期 / 编号 / 数字：胶片感衬线 + 等宽数字 */
+.date-text,
+.number-text,
+.photo-number,
+.note-number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   组件级小工具
+   ============================================================ */
+.section-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* 段落正文的舒适阅读节奏 */
+.prose-soft p {
+  line-height: 2.05;
+  letter-spacing: 0.012em;
+}
+
+/* 信纸横线纹理 */
+.paper-lines {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.05em - 1px),
+    rgba(201, 129, 123, 0.12) calc(2.05em - 1px),
+    rgba(201, 129, 123, 0.12) 2.05em
+  );
+  background-size: 100% 2.05em;
+}
+
+/* 柔和分隔线 */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 129, 123, 0.35),
+    transparent
+  );
+}
+
+/* 滚动条（仅桌面端美化） */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #fbf6f0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e9c9c2;
+    border-radius: 999px;
+    border: 3px solid #fbf6f0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9817b;
+  }
+}
+
+/* 选中文字颜色 */
+::selection {
+  background: rgba(201, 129, 123, 0.22);
+  color: #332c29;
+}
+
+/* 减少动画偏好的用户：关闭非必要动画 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

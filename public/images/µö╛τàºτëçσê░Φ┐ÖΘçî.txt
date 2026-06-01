@@ -1,0 +1,17 @@
+把照片放进这个文件夹（public/images/），文件名要和下面一致：
+
+  first-meeting.jpg      第一次见面
+  tianjin-trip.jpg       天津旅行
+  one-hundred-days.jpg   100 天纪念日
+  graduation-photo.jpg   洋洋毕业照
+  stitch-gifts.jpg       史迪仔和礼物
+  pingan-kou.jpg         平安扣
+  chat-memory.jpg        聊天里的温柔 / 陪伴学习
+  exam-success.jpg       考研上岸
+
+说明：
+1. 文件名必须和上面完全一致（含 .jpg 后缀），否则照片墙会显示渐变占位图。
+2. 横图、竖图、截图都可以，照片墙会自动用 object-cover 裁切显示、不变形；
+   点开看大图时是完整显示（不裁切）。
+3. 想换文件名或加照片，去改 src/data/content.js 里的 photoWall.photos。
+4. 网页里引用路径写成 /images/xxx.jpg（不要写成 /public/images/xxx.jpg）。
